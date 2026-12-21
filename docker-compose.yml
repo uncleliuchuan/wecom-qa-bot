@@ -1,0 +1,115 @@
+# 企业微信问答机器人 · Docker 部署（Redis 向量库方案）
+#
+# 用法：
+#   docker compose up -d --build      # 首次/改代码后构建并启动
+#   docker compose ps                 # 查看状态
+#   docker compose logs -f bot        # 看机器人长连接日志
+#   docker compose down               # 停止并移除容器（数据卷保留）
+#
+# 访问知识库管理页：http://<虚拟机IP>:8000/kb
+#
+# 架构：
+#   redis   : Redis 8（官方镜像内置 RediSearch 向量索引），持久化到 ./redis-data
+#   web     : FastAPI（/kb 知识库管理页 + URL 回调），端口 8000
+#   bot     : 企微智能机器人长连接（scripts/run_aibot.py），无需公网地址
+#
+# 两种接入方式二选一：
+#   - 长连接（推荐）：只起 bot 容器即可，web 容器主要用于管理知识库
+#   - URL 回调：在企微后台填 web 服务的 /aibot/callback，可不启 bot 容器
+#
+# Redis 后端注意：
+#   必须用 redis:8+（官方镜像从 8.0 起内置 RediSearch 模块）；redis:7 / redis:alpine 不带该模块会报 unknown command 'FT.CREATE'。
+#   redis:8 是 library 官方镜像，体积小，国内加速器基本都能拉；若拉不到可换 redis/redis-stack:latest。
+
+services:
+  redis:
+    # redis:8-alpine 官方镜像内置 RediSearch，压缩后仅 45MB，国内更易拉取
+    # 如需 RedisInsight 可视化界面，可换成 redis/redis-stack:latest（command 同步改为 redis-stack-server）
+    image: redis:8-alpine
+    container_name: wecom-kb-redis
+    restart: unless-stopped
+    # 开启 AOF 持久化，避免重启丢向量数据
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      # 仅绑定宿主机回环，供本机 redis-cli 调试；容器间走内网 redis:6379
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - ./redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  web:
+    build: .
+    container_name: wecom-qa-web
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    # 内网 LLM 网关（llm-gw.i2yun.com）只能由内网 DNS 解析，
+    # 容器默认继承宿主机 DNS 时可能缓存旧值，这里显式指定避免解析失败。
+    dns:
+      - 172.20.71.161
+      - 114.114.114.114
+    environment:
+      VECTOR_BACKEND: redis
+      REDIS_URL: redis://redis:6379/0
+      REDIS_INDEX: wecom_kb_idx
+      KB_UPLOAD_DIR: /app/data/uploads
+      KB_PROJECT_DIR: /app/data/projects
+      VECTOR_DB_PATH: /app/data/kb.sqlite3
+      # 语义向量：验证通过后由 0 改 1；RERANK 默认关闭（未装重排模型）
+      EMBEDDING_ENABLED: "0"
+      EMBEDDING_MODEL_PATH: /app/models/bge-small-zh-v1.5
+      RERANK_ENABLED: "0"
+    volumes:
+      # 上传文件 / 本地项目源码持久化（重建容器不丢）
+      - ./data:/app/data
+      # 语义向量模型目录（从 hf-mirror 下载后挂载，避免运行时依赖境外网络）
+      - ./models:/app/models:ro
+      # 【可选】虚拟机上的本地 Java 项目只读挂载，供页面按路径索引：
+      # 页面里填容器内路径 /app/projects/my-java-app
+      # - /home/user/my-java-app:/app/projects/my-java-app:ro
+      # 源码热替换：改宿主 src/*.py 后只需 docker compose restart web bot 即生效，
+      # 避免 docker cp 的修改在容器重建（--force-recreate）时回退到旧镜像
+      - ./src:/app/src
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  bot:
+    build: .
+    container_name: wecom-qa-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    # 内网 LLM 网关（llm-gw.i2yun.com）只能由内网 DNS 解析，
+    # 容器默认继承宿主机 DNS 时可能缓存旧值，这里显式指定避免解析失败。
+    dns:
+      - 172.20.71.161
+      - 114.114.114.114
+    environment:
+      VECTOR_BACKEND: redis
+      REDIS_URL: redis://redis:6379/0
+      REDIS_INDEX: wecom_kb_idx
+      KB_UPLOAD_DIR: /app/data/uploads
+      KB_PROJECT_DIR: /app/data/projects
+      VECTOR_DB_PATH: /app/data/kb.sqlite3
+      AIBOT_MODE: longconn
+      # 语义向量：验证通过后由 0 改 1；RERANK 默认关闭（未装重排模型）
+      EMBEDDING_ENABLED: "0"
+      EMBEDDING_MODEL_PATH: /app/models/bge-small-zh-v1.5
+      RERANK_ENABLED: "0"
+    volumes:
+      - ./data:/app/data
+      # 语义向量模型目录（只读挂载）
+      - ./models:/app/models:ro
+      # 源码热替换：改宿主 src/*.py 后只需 docker compose restart web bot 即生效
+      - ./src:/app/src
+    depends_on:
+      redis:
+        condition: service_healthy
+    command: ["python", "scripts/run_aibot.py"]

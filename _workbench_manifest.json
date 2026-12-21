@@ -1,0 +1,143 @@
+{
+  "goal_id": "P-546EBC28",
+  "title": "企业微信问答机器人",
+  "round": 14,
+  "generated_at": "2026-12-18T10:01:25",
+  "source": "developer-1 阶段产物自动落盘",
+  "root": "data\\projects\\P-546EBC28",
+  "file_count": 26,
+  "files": [
+    {
+      "path": "Dockerfile",
+      "bytes": 217,
+      "sha256": "9353cf938369b1d1d747503929b7e0dc546f06625b5af7e714eea25e486d8d66"
+    },
+    {
+      "path": "README.md",
+      "bytes": 612,
+      "sha256": "06c38242ebbec09f488a0f895270e2dbb9b058156251e2aa6eb5ed1988a7eaac"
+    },
+    {
+      "path": "docs/joint_test_report.md",
+      "bytes": 3214,
+      "sha256": "64a3b9b270c0fa810eb8fe0f1f2959e215ba46b7a7b930ca7dbace1e95ec2faa"
+    },
+    {
+      "path": "docs/onboarding.md",
+      "bytes": 2992,
+      "sha256": "8a115a578a0791b94bf97fd27e9f29f61c47b82034829ac92fed1670e2db6537"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 85,
+      "sha256": "bd6af745fce30f8f4fa8b9427904db441a8dc888bc335fa42a9286e728d048e3"
+    },
+    {
+      "path": "scripts/build_index.py",
+      "bytes": 1711,
+      "sha256": "ba27eddcf0ef0f6acfb07534e3e53be0ce5da3da9c68b0289ffb16e9fed8b6c4"
+    },
+    {
+      "path": "scripts/run_aibot.py",
+      "bytes": 2431,
+      "sha256": "7be724fd44608a39252ad07862f304c8741b86238f7ce3524846c4bb4af1dd4f"
+    },
+    {
+      "path": "src/__init__.py",
+      "bytes": 46,
+      "sha256": "663fe753e7dd5c9d00fb6259314a1aac427f3375377a5cac552f0ffa306c1840"
+    },
+    {
+      "path": "src/aibot_service.py",
+      "bytes": 6471,
+      "sha256": "2c7759895b8b3626205c4c6259336ebd05fd351914275c62728cb44285c30721"
+    },
+    {
+      "path": "src/aibot_webhook.py",
+      "bytes": 4902,
+      "sha256": "afc8a501228234ecc11b99e0fc182c7507878150cb09275a3f738d63eb86682c"
+    },
+    {
+      "path": "src/aibot_ws.py",
+      "bytes": 14483,
+      "sha256": "03abac958ba364ec5d87c460df250919126bfabdf0f6a0e84db7fbac7830105e"
+    },
+    {
+      "path": "src/config.py",
+      "bytes": 2287,
+      "sha256": "bee9fcd3c1ffd792849b181cdfad8a41cb99d2b301b7adb405ba2c992180f838"
+    },
+    {
+      "path": "src/crypto.py",
+      "bytes": 3288,
+      "sha256": "e2ce4555a1819cd93e77cc0a45624c1d1ab260893645b66088f449b2f05d6c61"
+    },
+    {
+      "path": "src/handlers.py",
+      "bytes": 1623,
+      "sha256": "2c07a7d3ea85ffb8b4a191da1c952269d533c6c255a94bbf9d31e1f483af3bd9"
+    },
+    {
+      "path": "src/llm_client.py",
+      "bytes": 2432,
+      "sha256": "2540c99625102dfb712889d78d0b9683ce6685799fd8a95de7710a0a9d1905ba"
+    },
+    {
+      "path": "src/push_client.py",
+      "bytes": 3280,
+      "sha256": "dcc0689b730a36c8cb284ef9d794a72f97e1bf754ecedc624d71d4a0fa08d19d"
+    },
+    {
+      "path": "src/rag.py",
+      "bytes": 4371,
+      "sha256": "347d2b9248857a0b5e9deed425702b0d3d6a61639cfe7fb3cddb482a618fe60f"
+    },
+    {
+      "path": "src/server.py",
+      "bytes": 6069,
+      "sha256": "8039a4fde54ee1ec80346b453fbce58866092870a70827c48ff5219d9a2a3fe4"
+    },
+    {
+      "path": "src/session.py",
+      "bytes": 3337,
+      "sha256": "5fb0344d68be6a4377850ccd5c2e05210713dee9be34bb8da6b9306d0f8361d1"
+    },
+    {
+      "path": "src/vectorstore.py",
+      "bytes": 7255,
+      "sha256": "37fd761cce8f75ba96584256b0ffc476c9ef3b979d166926a2b1fa4a0697fccf"
+    },
+    {
+      "path": "tests/__init__.py",
+      "bytes": 19,
+      "sha256": "8836a307985ef1d2d626a34e28be2cd27e0090e406cdf11a2d4d777f1ed777ae"
+    },
+    {
+      "path": "tests/test_callback.py",
+      "bytes": 5870,
+      "sha256": "2f86628ed7ee14dab594f947124c03aa454dc70fc6bde1c0adec1bc121d16374"
+    },
+    {
+      "path": "tests/test_crypto.py",
+      "bytes": 1023,
+      "sha256": "49568ab92397965a1d6a6fbe9aad68cd6cbb1e9b2487b4f1018580248d54a787"
+    },
+    {
+      "path": "tests/test_integration.py",
+      "bytes": 3176,
+      "sha256": "0a33d5929eae713abf48d4837d8b6d8a9959544c2a1132e2c34e94dbd6e7bfa5"
+    },
+    {
+      "path": "tests/test_push_client.py",
+      "bytes": 937,
+      "sha256": "994bd5aff78db98471140f9d1ac86c36a0c2f475ecb56b4224ff1bf6fff1bd4a"
+    },
+    {
+      "path": "tests/test_session.py",
+      "bytes": 1418,
+      "sha256": "9e63549ec7b5ae8179860aaa383c24a6b98c0c006957bd279d7400b23f60b04d"
+    }
+  ],
+  "warnings": [],
+  "skipped": []
+}

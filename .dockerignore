@@ -1,0 +1,16 @@
+# 构建上下文排除：避免把本机测试环境和大体积数据打进镜像
+.testvenv
+.venv
+venv
+__pycache__
+*.pyc
+.pytest_cache
+.git
+.gitignore
+data/
+redis-data/
+docs/
+tests/
+*.md
+_*.json
+.env.example

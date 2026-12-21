@@ -1,0 +1,43 @@
+# ===== 环境变量与密钥（绝不入库）=====
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+
+# ===== 本地环境与缓存 =====
+.testvenv/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+node_modules/
+
+# ===== 运行数据与业务资料（体积大，且含第三方代码 / 上传文件 / 向量库）=====
+data/
+*.sqlite3
+*.sqlite
+*.db
+kb.sqlite3
+
+# ===== 打包 / 部署产物（部署包内含 .env，禁止入库）=====
+*.tar.gz
+*.tgz
+*.zip
+dist/
+build/
+
+# ===== 临时 / 系统文件 =====
+.tmp_*
+*.log
+.DS_Store
+Thumbs.db
+
+# 工作台默认忽略规则（自动维护，可自行增删）
+data/workbench.db

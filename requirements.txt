@@ -1,0 +1,20 @@
+fastapi
+uvicorn[standard]
+python-multipart
+httpx
+pydantic-settings
+cryptography
+pytest
+pytest-asyncio
+
+# RAG 向量库：
+# python-multipart 用于知识库上传页面接收 md / zip 文件。
+# redis>=5.0        # Docker 部署用 Redis 后端（VECTOR_BACKEND=redis），需 Redis Stack / Redis 8+（含 RediSearch 模块）
+redis>=5.0
+
+# 可选后端（按需安装，并在 .env 切换 VECTOR_BACKEND）：
+# chromadb          # VECTOR_BACKEND=chroma（自带 embedding，本地持久化）
+# rank_bm25         # 中文关键词召回增强（可选）
+
+# 智能机器人长连接：src/aibot_ws.py 纯标准库实现，无需额外依赖。
+# 如需官方 SDK（可选，功能等价）：wecom-aibot-python-sdk

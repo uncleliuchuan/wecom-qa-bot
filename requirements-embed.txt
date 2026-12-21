@@ -1,0 +1,7 @@
+# 语义向量轻量依赖（不依赖 torch，纯 ONNX CPU 推理，约 30MB）
+# 主服务不依赖这些包；仅当 EMBEDDING_ENABLED=1 时才需要。
+# 模型文件（bge-small-zh-v1.5 ONNX，约 91MB）需放到 EMBEDDING_MODEL_PATH 指定目录，
+# 由部署脚本从 hf-mirror 下载，避免运行时依赖境外网络 / HF API 限流。
+onnxruntime>=1.16
+tokenizers>=0.15
+numpy>=1.24
